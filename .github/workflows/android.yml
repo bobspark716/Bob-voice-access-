@@ -30,6 +30,9 @@ jobs:
           test -n "$PROJECT"
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
 
+      - name: Apply overlay
+        run: |
+          cp -rv overlay/. "$PROJECT"/
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
