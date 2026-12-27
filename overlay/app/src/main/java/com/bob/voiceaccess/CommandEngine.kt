@@ -9,7 +9,11 @@ import android.provider.ContactsContract
 import android.widget.Toast
 
 object CommandEngine {
-
+    fun execute(context: Context, raw: String, onStatus: (String) -> Unit): Boolean {
+        val ok = execute(context, raw)
+        onStatus(if (ok) "Done" else "I no fit do that one")
+        return ok
+    }
     fun execute(context: Context, raw: String): Boolean {
         var text = raw.lowercase().trim()
             .removePrefix("bob ").removePrefix("hey bob ")
