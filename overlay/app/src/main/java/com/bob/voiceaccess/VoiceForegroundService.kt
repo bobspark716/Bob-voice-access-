@@ -85,7 +85,7 @@ class VoiceForegroundService : Service(), TextToSpeech.OnInitListener {
                         }
                                             AgentEngine.run(this@VoiceForegroundService, phrase) { say(it) }
                     restart(500)
-                }
+                }}
                 override fun onPartialResults(p: Bundle?) {}
                 override fun onEvent(t: Int, p: Bundle?) {}
             })
