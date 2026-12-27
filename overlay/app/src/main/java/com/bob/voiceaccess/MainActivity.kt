@@ -83,7 +83,7 @@ class MainActivity : Activity() {
         layout.addView(status)
         layout.addView(startButton)
         layout.addView(stopButton)
-        layout.addView(accessibilityButton)layout.addView(keyInput)
+        layout.addView(accessibilityButton);layout.addView(keyInput)
 layout.addView(saveKeyButton)
         setContentView(layout)
     }
