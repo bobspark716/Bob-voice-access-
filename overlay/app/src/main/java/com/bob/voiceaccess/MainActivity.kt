@@ -9,6 +9,8 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.widget.Button
+import android.text.InputType
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -56,12 +58,33 @@ class MainActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
         }
-
+        val prefs = getSharedPreferences("bob", MODE_PRIVATE)
+        val keyInput = EditText(this).apply {
+            hint = "Paste Gemini API key"
+            inputType = InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setText(prefs.getString("gemini_key", ""))
+        }
+        val saveKeyButton = Button(this).apply {
+            text = "Save AI Key"
+            setOnClickListener {
+                prefs.edit()
+                    .putString("gemini_key", keyInput.text.toString().trim())
+                    .apply()
+                Toast.makeText(
+                    this@MainActivity,
+                    "AI key saved for this phone",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+        
         layout.addView(title)
         layout.addView(status)
         layout.addView(startButton)
         layout.addView(stopButton)
-        layout.addView(accessibilityButton)
+        layout.addView(accessibilityButton)layout.addView(keyInput)
+layout.addView(saveKeyButton)
         setContentView(layout)
     }
 
