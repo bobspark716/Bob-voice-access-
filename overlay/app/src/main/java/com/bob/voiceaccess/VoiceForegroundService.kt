@@ -83,7 +83,7 @@ class VoiceForegroundService : Service(), TextToSpeech.OnInitListener {
                         if (c.contains("stop bob") || c.contains("turn off bob") || c.contains("bob stop")) {
                             say("BOB turning off."); stop(this@VoiceForegroundService); stopSelf(); return
                         }
-                        CommandEngine.run(this@VoiceForegroundService, phrase) { say(it) }
+                        CommandEngine.execute(this@VoiceForegroundService, phrase) { say(it) }
                     }
                     restart(500)
                 }
